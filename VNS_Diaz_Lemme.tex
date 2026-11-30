@@ -2,13 +2,17 @@
 \usepackage{amsmath, amsfonts, amssymb, array, graphicx, mathtools, tabularx}
 \usepackage[english]{babel}
 \usepackage[utf8]{inputenc}
+\usepackage{amsmath, amsfonts, amssymb, array, graphicx, mathtools, tabularx, multicol}
 
 \usetheme{Madrid}
+\setbeamerfont{subsection in toc}{size=\scriptsize}
+\addtobeamertemplate{section in toc}{\vspace{0.25cm}}{}
+
 
 \title{VNS}
 \author{Hugo Diaz Delgado \and Alessandro Lemme}
 \institute{Università degli studi di Brescia}
-\date{\today}
+\date{December 2, 2026}
 
 \begin{document}
 
@@ -17,14 +21,21 @@
 \end{frame}
 
 \begin{frame}{Outline}
-\tableofcontents
+\begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+        \tableofcontents[sections={1-4}]
+    \end{column}
+    \begin{column}{0.48\textwidth}
+        \tableofcontents[sections={5-9}]
+    \end{column}
+\end{columns}
 \end{frame}
 
 \section{Problem definition}
 
 \subsection{A little notation}
 \begin{frame}{What are we doing}
-\quad Let's define a minimization problem:
+\quad Let's define a \textbf{minimization problem}:
 \begin{gather*}
     \min f(x) \quad \text{subject to} \quad x \in X
 \end{gather*}
@@ -40,27 +51,29 @@ with $\varepsilon$ small and positive.
 \end{frame}
 
 \begin{frame}{Why heuristics?}
-\quad Many instances in Operational Research are \textbf{NP-hard} (or have high polynomial complexity), so finding $x^{*}$ with exact methods in a reasonable time is impossible. \\
+Many instances in Operational Research are \textbf{NP-hard} (or have high polynomial complexity), so finding $x^{*}$ with exact methods in a reasonable time is impossible. \\
 \vspace{0.2cm}
-\quad One is often forced to resort to \textbf{heuristics}, which find a solution $x_h$ "good enough" quickly, trading efficacy for efficiency (without proof of optimality). \\
+So we use \textbf{heuristics}, which find a solution $x_h$ "good enough" quickly. Trading efficacy for efficiency (without proof of optimality). \\
+\vspace{0.4cm}
+\quad Some heuristics have a \textbf{worst-case} guarantee:
 \vspace{0.2cm}
-\quad Some heuristics have a worst-case guarantee:
 \begin{gather*}
     \frac{f(x_{h}) - f(x)}{f(x_{h})} \leq \varepsilon \ \forall x \in X
 \end{gather*}
-although this theoretical $\varepsilon$ is usually much larger than the error observed in practice.
 \end{frame}
 
-\begin{frame}{Local optima}
-\quad Given a neighborhood $N(x)$ of $x$, we define a local optimum $x_{L}$ as
+\begin{frame}{Key definitions}
+\begin{itemize}
+\item \textbf{Neighborhood $N(x)$:} The set of feasible solutions close to $x$, obtained by applying a simple move or modification.
+\vspace{0.25cm}
+\item \textbf{Local optimum $x_L$:} A solution that is better than (or equal to) all its neighbors:
 \begin{gather*}
     x_{L} \in X : f(x_{L}) \leq f(x) \ \forall x \in N(x_{L}) \cap X
-\end{gather*} 
-however $f(x^{*})$ could differ substantially from the average value of a local minimum. There are many ways to get out of a local optimum and its valley. \\
-\vspace{0.2cm}
-\textbf{Metaheuristics} are a general framework for combinatorial and global optimization problems (e.g., Simulated Annealing). \\
-\vspace{0.2cm}
-\textbf{Variable Neighborhood Search (VNS)} is a metaheuristic that exploits systematically the idea of neighborhood change, both to descend to local minima and to escape from the valleys containing them. Moreover, it requires \textbf{few or no parameters} and gives insight into its performance.
+\end{gather*}
+\item \textbf{Metaheuristics:} General frameworks used to build heuristics that can escape local optima and explore different valleys.
+\vspace{0.25cm}
+\item \textbf{Variable Neighborhood Search (VNS):} A metaheuristic that systematically changes neighborhoods to descend to local minima and escape their valleys, using few or no parameters.
+\end{itemize}
 \end{frame}
 
 \begin{frame}{Observations}
@@ -73,7 +86,7 @@ VNS systematically exploits three facts:
 \end{itemize}
 
 \vspace{0.3cm}
-Corollary of the empirical observation 3: a local optimum gives information about the global one (e.g., sharing variable values), so an organized study of its neighborhood is useful.
+Therefore, a local optimum gives useful clues about the global one, making it worthwhile to explore its surroundings systematically.
 \end{frame}
 
 \begin{frame}{Tutorial structure}
@@ -93,30 +106,33 @@ Corollary of the empirical observation 3: a local optimum gives information abou
 
 \section{Preliminaries: Documentation}
 
-\begin{frame}{Literature review}
-\quad Before designing a VNS, we must collect existing papers about the problem (which may have different names in different fields).
+\begin{frame}{Know the problem}
+\quad Before designing a VNS, we review existing papers on the problem to identify four key things:
 
-\vspace{0.2cm}
-We study the literature to answer four main questions:
+\vspace{0.3cm}
 \begin{enumerate}
-\item \textbf{Difficulty:} Is the problem NP-hard? If it is in P, is the exact algorithm fast enough for real instances?
-\item \textbf{Exact algorithms:} Are there test instances available? What is the largest size solved exactly?
-\item \textbf{Previous heuristics:} Which heuristics already exist, and how good are they (size solved, error, and time)?
-\item \textbf{Algorithmic steps:} What moves and neighborhoods are used? Is there existing code we can reuse?
+\item \textbf{Problem difficulty:} Check if it is NP-hard or solvable in polynomial time.
+\vspace{0.15cm}
+\item \textbf{Test instances:} Find benchmark datasets and the largest sizes solved exactly.
+\vspace{0.15cm}
+\item \textbf{Existing heuristics:} Review known methods, their error rates, and computing times.
+\vspace{0.15cm}
+\item \textbf{Moves \& code:} Identify useful neighborhoods and existing code we can reuse.
 \end{enumerate}
 \end{frame}
 
 \begin{frame}{Why do we need this information?}
 \begin{itemize}
-\item \textbf{Question 1 (Justification):} Tells us if we really need a VNS heuristic.
-\vspace{0.2cm}
-\item \textbf{Questions 2 \& 3 (Benchmarking):} Give us a reference to test our VNS:
-    \begin{itemize}
-    \item It must find the optimal solution for almost all instances solved by exact methods.
-    \item To be useful, it must match previous heuristics and perform \textbf{much better} on several instances.
+\item \textbf{Justify VNS:} Confirm whether the problem is hard enough to need a metaheuristic.
+\vspace{0.25cm}
+\item \textbf{Set a benchmark:} Compare our VNS against existing methods:
+\vspace{0.1cm}    
+\begin{itemize}
+    \item It should match exact optimal solutions on small/medium instances.
+    \item It must match previous heuristics and perform \textbf{much better} on several instances.
     \end{itemize}
-\vspace{0.2cm}
-\item \textbf{Question 4 (Ingredients \& Reuse):} Helps us choose neighborhoods for VND, find unexplored ideas, and reuse standard code.
+\vspace{0.25cm}
+\item \textbf{Reuse components:} Select good neighborhoods for VND, find unexplored ideas, and reuse standard code.
 \end{itemize}
 \end{frame}
 
@@ -139,18 +155,21 @@ We study the literature to answer four main questions:
 
 \subsection{The VND Method}
 \begin{frame}{VND: Idea and Objective}
-\quad Basic descent methods use only one neighborhood, so they stop at the first local minimum. \textbf{Variable Neighborhood Descent (VND)} solves this by combining several neighborhoods in a deterministic way.
-
-\vspace{0.2cm}
-\quad It is based on a simple idea: a local minimum for one neighborhood $N_1(x)$ is not necessarily a local minimum for another neighborhood $N_2(x)$.
+\quad Unlike basic descent (which uses a single neighborhood and stops at the first local minimum), \textbf{Variable Neighborhood Descent (VND)} systematically combines \textbf{multiple neighborhoods} ($N_1, \dots, N_{\ell_{\max}}$) in a deterministic way.
 
 \vspace{0.3cm}
-\textbf{Main objective:}
+\textbf{Core principle and objectives:}
 \begin{itemize}
-\item Escape local optima by changing to a new neighborhood $N_\ell$ when the search gets stuck.
-\item Find a better solution that is a local optimum for all neighborhoods ($N_1, \dots, N_{\ell_{\max}}$).
+\item \textbf{Key idea:} A local optimum for one neighborhood $N_1(x)$ is not necessarily a local optimum for another neighborhood $N_2(x)$.
+\vspace{0.2cm}
+\item \textbf{Escape local minima:} Switch to a new neighborhood structure $N_\ell$ whenever the descent gets stuck.
+\vspace{0.2cm}
+\item \textbf{Better solution:} Reach a point that is locally optimal across all considered neighborhoods ($N_1, \dots, N_{\ell_{\max}}$).
 \end{itemize}
+
 \end{frame}
+
+
 
 \begin{frame}{How Basic VND works}
 \textbf{Initialization:} Choose a set of neighborhoods $N_\ell$ ($\ell = 1, \dots, \ell_{\max}$) and find an initial solution $x$.
@@ -161,6 +180,7 @@ We study the literature to answer four main questions:
 \item Set $\ell \leftarrow 1$.
 \item Repeat until $\ell = \ell_{\max}$:
     \begin{itemize}
+        \vspace{0.1cm}
     \item \textbf{Explore:} Find the best neighbor $x' \in N_\ell(x)$.
     \item \textbf{Move or change:} If $f(x') < f(x)$, set $x \leftarrow x'$ and go back to $\ell \leftarrow 1$; otherwise, try the next neighborhood $\ell \leftarrow \ell + 1$.
     \end{itemize}
