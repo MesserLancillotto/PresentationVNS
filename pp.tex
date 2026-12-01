@@ -131,7 +131,13 @@ Assuming a local optimum has been reached and one wants to escape its valley, th
 \begin{frame}{Variable Neighborhood Descent}
 VND is a \emph{deterministic component} of VNS, not a metaheuristic by itself. It combines several descent heuristics, each with its own neighborhood structure.
 \begin{itemize}
-\item \textbf{Initialization:} choose a function $f$, a set $X$, a family of neighborhood structures $N_1, \dots, N_{\ell_{\max}}$, and an initial solution $x \in X$.
+\item \textbf{Initialization:} 
+\begin{itemize}
+\item a function $f$
+\item a set of solutions $X$
+\item a family of neighborhood structures $N_1, \dots, N_{\ell_{\max}}$
+\item an initial solution $x$
+\end{itemize}
 \item \textbf{Loop:}
 \begin{itemize}
 \item Set $\ell \leftarrow 1$.

@@ -16,6 +16,10 @@
 \titlepage
 \end{frame}
 
+\begin{frame}{Table of contents}
+\tableofcontents
+\end{frame}
+
 \begin{frame}{Definitions}
 \begin{block}{Metaheuristic}
 General frameworks used to build heuristics that can escape local optima and explore different valleys.
@@ -41,24 +45,388 @@ f(x_{L}) \leq f(x) \ \forall x \in N(x_{L})
 \end{itemize}
 \end{frame}
 
-\begin{frame}{What}
-\quad Solving optimization problems consists in finding the optimal value $x^*$ of a function $f(x)$ where $x \in X$ is a point in a space of feasible solutions, where ``optimum'' means either finding the maximum or the minimum possible value depending on the nature of the problem.
-\end{frame}
-
-\begin{frame}{Where}
-\quad Solving such problems in many instances is NP-hard (Garey and Johnson, 1978; Papadimitriou, 1994), or, when a polynomial algorithm exists, the degree of the polynomial may be so large that realistic instances cannot be solved in a reasonable time.
-\end{frame}
-
-\begin{frame}{How}
-\quad The solution lies in not spending excessive time and energy finding a global optimum, but rather finding a local optimum using significantly fewer resources.\\
-\quad Such algorithms are called ``heuristic'' --- from the Greek word ``$\varepsilon\upsilon\rho\iota\sigma\kappa\omega$'' --- ``to find'' or ``to discover''.
+\begin{frame}{Problem definition}
+\begin{itemize}
+\item \textbf{What} Solving optimization problems consists in finding the optimal (exact) value $x^*$ of a function $f(x)$ where $x \in X$ is a point in a space of feasible solutions, where ``optimum'' means either finding the maximum or the minimum possible value depending on the nature of the problem. \\
+\item \textbf{Where} Solving such problems in many instances is NP-hard (Garey and Johnson, 1978; Papadimitriou, 1994), or, when a polynomial algorithm exists, the degree of the polynomial may be so large that realistic instances cannot be solved in a reasonable time. \\
+\item \textbf{How} The solution lies in not spending excessive time and energy finding a global optimum, but rather finding a local optimum using significantly fewer resources.\\
+\end{itemize}
 \end{frame}
 
 \begin{frame}
+\begin{block}{On the road to solve it}
+Such algorithms are called ``heuristic'' --- from the Greek word ``$\varepsilon\upsilon\rho\iota\sigma\kappa\omega$'' --- ``to find'' or ``to discover''.
+\end{block}
 \begin{block}{Fun fact}
 Animals face the very same trade-off when foraging: they must balance \emph{exploiting} a known food patch against \emph{exploring} for new ones.\\
 Like a heuristic, an animal stops when the marginal gain no longer justifies the cost of searching elsewhere: in both cases the goal is not optimality, but efficient decision-making under uncertainty.
 \end{block}
+\end{frame}
+
+\begin{frame}{Observations}
+\begin{itemize}
+\item A local minimum with respect to one neighborhood structure is not necessary so for another 
+\vspace{0.3cm}
+\item A global minimum is a local minimum with respect to all possible neighborhood structures 
+\vspace{0.3cm}
+\item For many problems local minima with respect to one or several neighborhoods are
+relatively close to each other.
+\end{itemize}
+\end{frame}
+
+\section{Steepest Descent Heuristic}
+
+\begin{frame}{Steepest Descent Heuristic}
+\begin{itemize}
+\item Initialization: choose
+\begin{itemize}
+\item a function $f$
+\item a set of solutions $X$
+\item a neighborhood structure $N(x)$
+\item an initial solution $x$
+\end{itemize}
+\item Loop
+\begin{itemize}
+\item find the best element of $N(x)$ with any available method (exact or heuristic)
+\item if the candidate solution $x'$ improves upon the current $x$, move there by setting $x \leftarrow x'$ and repeat the loop
+\item if not, stop
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\section{First Descent Heuristic}
+
+\begin{frame}{First Descent Heuristic}
+A descent heuristic based on the following set of rules:
+\begin{itemize}
+\item Initialization: choose
+\begin{itemize}
+\item a function $f$
+\item a set of solutions $X$
+\item a neighborhood structure $N(x)$
+\item an initial solution $x$
+\end{itemize}
+\item Loop
+\begin{itemize}
+\item enumerate solutions $x' \in N(x)$ systematically
+\item if $f(x') < f(x)$, move there by setting $x \leftarrow x'$ and restart the search
+\item otherwise, test the next solution in $N(x)$
+\item if all solutions in $N(x)$ have been explored without improvement, stop
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\section{VND}
+
+\begin{frame}{Variable Neighborhood Descent}
+\quad VND is a deterministic component of VNS, not a metaheuristic by itself. It combines several descent heuristics, each with its own neighborhood structure.
+\begin{itemize}
+\item \textbf{Initialization:}
+\begin{itemize}
+\item a function $f$
+\item a set of solutions $X$
+\item a family of neighborhood structures $N_1, \dots, N_{\ell_{\max}}$
+\item an initial solution $x$
+\end{itemize}
+\item \textbf{Loop:}
+\begin{itemize}
+\item Set $\ell \leftarrow 1$.
+\item Repeat while $\ell \le \ell_{\max}$:
+  \begin{itemize}
+  \item Find the best neighbor $x' = \arg\min_{y \in N_\ell(x)} f(y)$.
+  \item If $f(x') < f(x)$, set $x \leftarrow x'$ and reset $\ell \leftarrow 1$.
+  \item Otherwise, set $\ell \leftarrow \ell + 1$.
+  \end{itemize}
+\item If no improvement is found across all neighborhoods, stop.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Useful questions}
+\begin{alertblock}{First question}
+What complexity do the different moves have?
+\end{alertblock}
+\begin{block}{Answer}
+This question aims at selecting and ranking moves: a move that involves too many elementary changes may be too slow or even slower than exact methods on a small or medium problem.        
+\end{block}
+\end{frame}
+
+\begin{frame}{Useful questions}
+\begin{alertblock}{Second question}
+What is the best order in applying them?
+\end{alertblock}
+\begin{block}{Answer}
+It asks "in relation to the computation time, how good is the solution obtained?" - all moves may be applied in sequence as long as descent is made for some neighborhood in the series, or a frequent implementation consists of ranking moves by order of complexity of
+their application and returning to the first one each time a direction of descent is found and a step made in
+that direction.
+\end{block}
+\end{frame}
+
+\begin{frame}{Useful questions}
+\begin{alertblock}{Third (crucial) question}
+Are the moves considered sufficient to ensure a thorough exploration of the region containing $x$?
+\end{alertblock}
+\begin{block}{Answer}
+for some problems elementary moves are not sufficient
+to leave a narrow valley, and heuristics using them only can give very poor results
+\end{block}
+\end{frame}
+
+\begin{frame}{Useful questions}
+\begin{alertblock}{Fourth question}
+How precise a solution is desired?
+\end{alertblock}
+\begin{block}{Answer}
+The precision desired will depend upon wether VND is used alone or within a larger framework such as VNS. In the former
+case, one will strive to obtain the best solution possible within the allocated computing
+time; in the latter, one may prefer to get a good solution fairly quickly by the deterministic
+VND and to improve it later by faster stochastic search in VNS. 
+\end{block}
+\end{frame}
+
+
+\section{Reduced Variable Neighborhood Search}
+
+\begin{frame}
+\begin{exampleblock}{Questions}
+Assuming that a local minimum has been reached, and one is willing to leave
+this valley in favour of a deeper one, with no previous knowledge of the landscape
+that can be exploited, the questions to be asked are:
+\end{exampleblock}
+\begin{alertblock}{About direction}
+In which direction should one go?
+\end{alertblock}
+\begin{block}{Throw a dice}
+The simplest answer is to choose a direction at random.
+\end{block}
+\end{frame}
+
+\begin{frame}
+\begin{alertblock}{About length}
+How far?
+\end{alertblock}
+\begin{block}{Solutions are crammed}
+One wants to exploit the fact that, in many combinatorial and global optimization
+problems, local optima tend to be close to one another and situated in one
+(or sometimes several) small parts of $X$.
+\end{block}
+\begin{alertblock}{About move types}
+How should one modify the moves if they are not successful?
+\end{alertblock}
+\begin{block}{Go further}
+Go further by switching to a larger neighborhood.
+\end{block}
+\end{frame}
+
+
+\begin{frame}{Reduced Variable Neighborhood Search}
+\quad Reduced VNS is a pure probabilistic method that instead of doing a full local search, it picks random points from nested neighborhoods to escape local minima. \\
+\begin{itemize}
+\item \textbf{Initialization:} choose $N_k$ for $k = 1,\dots,k_{\max}$, an initial solution $x$, and a stopping condition (time, iterations, \dots).
+\item \textbf{Loop} (until stopping condition is met):
+  \begin{itemize}
+  \item Set $k \leftarrow 1$.
+  \item Repeat while $k \le k_{\max}$:
+    \begin{itemize}
+    \item \emph{Shaking:} pick a random $x' \in N_k(x)$.
+    \item \emph{Move or not:} if $x'$ is better than $f(x)$, set $x \leftarrow x'$ and $k \leftarrow 1$; otherwise, set $k \leftarrow k + 1$.
+    \end{itemize}
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\section{Basic and General VNS}
+
+\begin{frame}{From VND and RVNS to VNS}
+\quad In the previous sections, we saw two complementary tools:
+\begin{itemize}
+\item \textbf{VND:} Uses deterministic local search to find good local optima, but can still get trapped in deep valleys.
+\item \textbf{RVNS:} Uses random shaking to escape valleys fast, but does not refine solutions with local descent.
+\end{itemize}
+
+\vspace{0.3cm}
+\quad \textbf{Variable Neighborhood Search (VNS)} combines both ideas:
+\begin{itemize}
+\item \textbf{Basic VNS:} Combines random shaking with a simple local search.
+\item \textbf{General VNS (GVNS):} Improves the initial solution with \textbf{RVNS} and uses \textbf{VND} as the local search method.
+\end{itemize}
+\end{frame}
+
+\section{Basic Variable Neighborhood Search}
+
+\begin{frame}{Basic Variable Neighborhood Search}
+\begin{itemize}
+\item Initialization: choose neighborhood structures $\mathcal{N}_k$ ($k = 1, \dots, k_{\max}$), an initial solution $x$, and a stopping condition.
+\item Loop: (repeat until the stopping condition is met):
+\begin{itemize}
+\item Set $k \leftarrow 1$.
+\item Repeat until $k = k_{\max}$:
+    \begin{itemize}
+    \item \textbf{Shaking:} Pick a random point $x' \in \mathcal{N}_k(x)$.
+    \item \textbf{Local search:} Apply a local search starting from $x'$ to get a local optimum $x''$.
+    \item \textbf{Move or not:} If $f(x'') < f(x)$, move there ($x \leftarrow x''$) and reset $k \leftarrow 1$; otherwise, set $k \leftarrow k + 1$.
+    \end{itemize}
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\section{General Variable Neighborhood Descent}
+
+\begin{frame}{General Variable Neighborhood Search (GVNS)}
+\small
+\begin{itemize}
+\item \textbf{Initialization:} select $\mathcal{N}_k$ ($k=1,\dots,k_{\max}$) for shaking and $N_\ell$ ($\ell=1,\dots,\ell_{\max}$) for local search; find an initial solution $x$, improve it with RVNS, and choose a stopping condition.
+\item \textbf{Loop} (until stopping condition is met):
+  \begin{itemize}
+  \item Set $k \leftarrow 1$.
+  \item Repeat while $k \le k_{\max}$:
+    \begin{itemize}
+    \item \emph{Shaking:} generate a random point $x' \in \mathcal{N}_k(x)$.
+    \item \emph{Local search (VND):} set $\ell \leftarrow 1$; while $\ell \le \ell_{\max}$, find the best $x'' \in N_\ell(x')$: if $f(x'') < f(x')$, set $x' \leftarrow x''$ and $\ell \leftarrow 1$, else set $\ell \leftarrow \ell + 1$.
+    \item \emph{Move:} if $f(x') < f(x)$, set $x \leftarrow x'$ and $k \leftarrow 1$; else set $k \leftarrow k + 1$.
+    \end{itemize}
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Neighborhood properties}
+\quad To avoid getting trapped and ensure we can reach the global optimum, neighborhoods should satisfy:
+
+\vspace{0.2cm}
+\begin{itemize}
+\item \textbf{Cover the feasible space:} From any solution $x \in X$, the union of neighborhoods should cover $X$:
+\begin{gather*}
+    X \subseteq \mathcal{N}_1(x) \cup \mathcal{N}_2(x) \cup \dots \cup \mathcal{N}_{k_{\max}}(x) \ \forall x \in X
+\end{gather*}
+\item \textbf{Nested structures:} Usually built by repeating a basic move $k$ times, so sizes increase:
+\begin{gather*}
+    \mathcal{N}_1(x) \subset \mathcal{N}_2(x) \subset \dots \subset \mathcal{N}_{k_{\max}}(x), \quad X \subset \mathcal{N}_{k_{\max}}(x)
+\end{gather*}
+This explores close regions more thoroughly before jumping far.
+\end{itemize}
+\end{frame}
+
+\section{Skewed Variable Neighborhood Search}
+
+\begin{frame}{Skewed Variable Neighborhood Search}
+\quad Standard VNS works best when good local optima are close to each other. However, some problems have \textbf{several deep valleys located far apart}.
+
+\vspace{0.2cm}
+In those cases, standard VNS has two issues:
+\begin{itemize}
+\item Using very large neighborhoods makes it behave like a random \textit{multistart}.
+\item If the current solution $x$ is not in the deepest valley, staying strictly near it prevents finding better distant regions.
+\end{itemize}
+
+\vspace{0.2cm}
+\textbf{Skewed VNS (SVNS)} solves this by allowing the search to move to a new valley even if its local minimum is slightly worse than $x$, as long as it is \textbf{far away}.
+\end{frame}
+
+\begin{frame}{The Decision Criterion and Algorithm: when is it worth moving?}
+\quad To decide if moving to a new local optimum $x''$ is worth it, SVNS relaxes the acceptance rule by adding a distance bonus:
+\begin{gather*}
+    f(x'') - \alpha \rho(x, x'') < f(x)
+\end{gather*}
+where:
+\begin{itemize}
+\item $\rho(x, x'')$ is the \textbf{distance} between the current solution $x$ and $x''$.
+\item $\alpha > 0$ is a parameter that controls the compensation between solution quality and distance.
+\end{itemize}
+
+\vspace{0.2cm}
+$\Rightarrow$ If $x''$ is far enough from $x$, we accept it to explore that new valley, even if $f(x'') \geq f(x)$.
+\end{frame}
+
+\begin{frame}{Skewed Variable Neighborhood Search}
+\textbf{Initialization:} Choose neighborhoods $\mathcal{N}_k$ ($k = 1, \dots, k_{\max}$), an initial solution $x$, set $x_{opt} \leftarrow x$, $f_{opt} \leftarrow f(x)$, and choose $\alpha$.
+
+\vspace{0.5cm}
+\textbf{Main loop} (for $k = 1, \dots, k_{\max}$):
+\vspace{0.1cm}
+\begin{enumerate}
+\item \textbf{Shaking:} Generate a random point $x' \in \mathcal{N}_k(x)$.
+\item \textbf{Local search:} Apply local search from $x'$ to obtain $x''$.
+\item \textbf{Save best:} If $f(x'') < f_{opt}$, update $x_{opt} \leftarrow x''$ and $f_{opt} \leftarrow f(x'')$.
+\item \textbf{Move or not:} If $f(x'') - \alpha \rho(x, x'') < f(x)$, move to $x \leftarrow x''$ and reset $k \leftarrow 1$; otherwise, set $k \leftarrow k + 1$.
+\end{enumerate}
+
+\vspace{0.15cm}
+\end{frame}
+
+
+
+\section{Variable Neighborhood Decomposition Search (VNDS)}
+
+\subsection{Introduction and Idea}
+\begin{frame}{What is VNDS?}
+\quad When problem instances are very large, exploring the entire solution space $S$ at every step becomes too slow. \textbf{Variable Neighborhood Decomposition Search (VNDS)} extends Basic VNS into a \textbf{two-level scheme} based on problem decomposition.
+
+\vspace{0.3cm}
+\textbf{Main objectives:}
+\begin{itemize}
+\item Break large, complex problems into smaller, manageable subproblems.
+\item Apply local search only to a small part of the solution while keeping the rest fixed, saving computing time.
+\end{itemize}
+
+\vspace{0.3cm}
+\end{frame}
+
+\subsection{Comparison and Algorithm}
+\begin{frame}{VNDS vs Basic VNS: How it works}
+\textbf{Key difference (Step 2b):} Basic VNS runs local search in the \textbf{whole space} $S$, while VNDS solves a subproblem only inside a \textbf{subspace} $V_k \subseteq \mathcal{N}_k(x)$.
+
+\vspace{0.25cm}
+\textbf{Main loop} (starting from an initial solution $x$, for $k = 1, \dots, k_{\max}$):
+\begin{enumerate}
+\item \textbf{Shaking:} Pick $x' \in \mathcal{N}_k(x)$. Let $y = x' \setminus x$ be the $k$ new attributes in $x'$.
+\item \textbf{Subspace local search:} Optimize only over $y$ to get $y'$, and rebuild the full solution:
+\begin{gather*}
+    x'' = (x' \setminus y) \cup y'
+\end{gather*}
+\item \textbf{Move or not:} If $f(x'') < f(x)$, set $x \leftarrow x''$ and $k \leftarrow 1$; otherwise, set $k \leftarrow k + 1$.
+\end{enumerate}
+\end{frame}
+
+
+%esto es punto 8
+
+\section{Performance Analysis}
+
+\begin{frame}{Diagnostic tools}
+\quad To understand how VNS behaves and tune its design, we use two visual diagnostic tools:
+
+\vspace{0.25cm}
+\begin{itemize}
+\item \textbf{Distance-to-target diagrams:} Plot the distance from the current solution to the best-known optimum at each iteration. They show whether the search is moving closer to the target or getting trapped.
+\vspace{0.25cm}
+\item \textbf{Mountain and valley profiles:} Built by moving step-by-step along a path between two local optima and plotting $f(x)$. They reveal the \textbf{width and height of the barriers} separating valleys:
+    \begin{itemize}
+    \item If barriers are low and optima are clustered, standard VNS works well.
+    \item If valleys are very wide and separated by high mountains, we need larger neighborhoods or \textbf{SVNS}.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+%  indice de cosas
+
+\section{Conclusions}
+
+\begin{frame}{Conclusions: Why VNS works}
+\quad VNS satisfies the eight desirable properties of a good metaheuristic:
+
+\vspace{0.25cm}
+\begin{itemize}
+\item \textbf{Simplicity \& Coherence:} Based on a clear, general principle (systematic neighborhood change) from which all steps naturally follow.
+\vspace{0.15cm}
+\item \textbf{Precision:} Formulated in exact mathematical terms, without relying on physical or biological metaphors.
+\vspace{0.15cm}
+\item \textbf{Efficiency \& Effectiveness:} Finds optimal or near-optimal solutions in moderate computing time.
+\vspace{0.15cm}
+\item \textbf{Robustness:} Performs consistently across many different problem instances, without needing heavy fine-tuning.
+\vspace{0.15cm}
+\item \textbf{User-friendliness \& Innovation:} Easy to understand and use (requires very few or no parameters), enabling new applications.
+\end{itemize}
 \end{frame}
 
 
