@@ -5,7 +5,7 @@
 
 \usetheme{Madrid}
 
-\title{VNS}
+\title{A Tutorial on Variable Neighborhood Search \\ \large by Pierre Hansen and Nenad Mladenovic}
 \author{Hugo Diaz Delgado \and Alessandro Lemme}
 \institute{Università degli studi di Brescia}
 \date{\today}
@@ -116,7 +116,7 @@ A descent heuristic based on the following set of rules:
 \end{itemize}
 \end{frame}
 
-\section{VND}
+\section{Variable Neighborhood Descent}
 
 \begin{frame}{Variable Neighborhood Descent}
 \quad VND is a deterministic component of VNS, not a metaheuristic by itself. It combines several descent heuristics, each with its own neighborhood structure.
@@ -355,12 +355,12 @@ $\Rightarrow$ If $x''$ is far enough from $x$, we accept it to explore that new 
 
 
 
-\section{Variable Neighborhood Decomposition Search (VNDS)}
+\section{Variable Neighborhood Decomposition Search}
 
-\subsection{Introduction and Idea}
-\begin{frame}{What is VNDS?}
-\quad When problem instances are very large, exploring the entire solution space $S$ at every step becomes too slow. \textbf{Variable Neighborhood Decomposition Search (VNDS)} extends Basic VNS into a \textbf{two-level scheme} based on problem decomposition.
-
+\begin{frame}{Introduction and Idea}
+\begin{block}{What is VNDS?}
+When problem instances are very large, exploring the entire solution space $S$ at every step becomes too slow. \textbf{Variable Neighborhood Decomposition Search (VNDS)} extends Basic VNS into a \textbf{two-level scheme} based on problem decomposition.
+\end{block}
 \vspace{0.3cm}
 \textbf{Main objectives:}
 \begin{itemize}
@@ -371,7 +371,6 @@ $\Rightarrow$ If $x''$ is far enough from $x$, we accept it to explore that new 
 \vspace{0.3cm}
 \end{frame}
 
-\subsection{Comparison and Algorithm}
 \begin{frame}{VNDS vs Basic VNS: How it works}
 \textbf{Key difference (Step 2b):} Basic VNS runs local search in the \textbf{whole space} $S$, while VNDS solves a subproblem only inside a \textbf{subspace} $V_k \subseteq \mathcal{N}_k(x)$.
 

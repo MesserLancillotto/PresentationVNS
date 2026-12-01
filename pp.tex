@@ -5,7 +5,7 @@
 
 \usetheme{Madrid}
 
-\title{VNS}
+\title{A Tutorial on Variable Neighborhood Search \\ \large by Pierre Hansen and Nenad Mladenovic}
 \author{Hugo Diaz Delgado \and Alessandro Lemme}
 \institute{Università degli studi di Brescia}
 \date{\today}
@@ -135,9 +135,10 @@ VND is a \emph{deterministic component} of VNS, not a metaheuristic by itself. I
 \begin{itemize}
 \item a function $f$
 \item a set of solutions $X$
-\item a family of neighborhood structures $N_1, \dots, N_{\ell_{\max}}$
+\item a neighborhood structure $N(x)$
 \item an initial solution $x$
 \end{itemize}
+a family of neighborhood structures $N_1, \dots, N_{\ell_{\max}}$, and an initial solution $x \in X$.
 \item \textbf{Loop:}
 \begin{itemize}
 \item Set $\ell \leftarrow 1$.

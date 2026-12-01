@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.17)  1 DEC 2026 16:41
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.11.17)  1 DEC 2026 21:40
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -936,13 +936,28 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 13--13
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 13--13
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) in paragraph at lines 17--17
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 17--17
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [1
@@ -952,9 +967,19 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 21--21
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
+
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 21--21
+ [][][][]  
+ []
+
 (./FinalPresentation.toc)
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [2
@@ -962,6 +987,11 @@ Overfull \hbox (76.34537pt too wide) has occurred while \output is active
 ]
 Overfull \hbox (76.34537pt too wide) in paragraph at lines 36--36
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 36--36
+ [][][][]  
  []
 
 LaTeX Font Info:    Trying to load font information for U+msa on input line 36.
@@ -986,6 +1016,11 @@ Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
  []
 
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
+ []
+
 [3
 
 ]
@@ -994,8 +1029,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 46--46
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 46--46
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [4
@@ -1006,8 +1051,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 54--54
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 54--54
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [5
@@ -1018,8 +1073,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 64--64
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 64--64
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [6
@@ -1030,8 +1095,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 75--75
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 75--75
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [7
@@ -1042,8 +1117,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 95--95
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 95--95
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [8
@@ -1054,8 +1139,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 117--117
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 117--117
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [9
@@ -1066,8 +1161,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 143--143
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 143--143
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [10
@@ -1078,8 +1183,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 152--152
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 152--152
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [11
@@ -1090,8 +1205,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 163--163
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 163--163
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [12
@@ -1102,8 +1227,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 173--173
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 173--173
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [13
@@ -1114,8 +1249,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 185--185
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 185--185
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [14
@@ -1126,8 +1271,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 202--202
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 202--202
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [15
@@ -1138,8 +1293,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 219--219
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 219--219
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [16
@@ -1150,8 +1315,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 236--236
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 236--236
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [17
@@ -1162,8 +1337,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 253--253
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 253--253
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [18
@@ -1174,8 +1359,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 271--271
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 271--271
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [19
@@ -1186,8 +1381,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 290--290
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 290--290
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [20
@@ -1198,8 +1403,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 307--307
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 307--307
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [21
@@ -1210,8 +1425,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 323--323
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 323--323
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [22
@@ -1222,8 +1447,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 338--338
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 338--338
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [23
@@ -1234,8 +1469,18 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 354--354
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 354--354
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [24
@@ -1246,44 +1491,84 @@ Overfull \hbox (76.34537pt too wide) in paragraph at lines 372--372
  []
 
 
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 372--372
+ [][][][]  
+ []
+
+
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [25
 
 ]
-Overfull \hbox (76.34537pt too wide) in paragraph at lines 388--388
+Overfull \hbox (76.34537pt too wide) in paragraph at lines 387--387
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 387--387
+ [][][][]  
  []
 
 
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [26
 
 ]
-Overfull \hbox (76.34537pt too wide) in paragraph at lines 408--408
+Overfull \hbox (76.34537pt too wide) in paragraph at lines 407--407
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 407--407
+ [][][][]  
  []
 
 
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [27
 
 ]
-Overfull \hbox (76.34537pt too wide) in paragraph at lines 430--430
+Overfull \hbox (76.34537pt too wide) in paragraph at lines 429--429
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) in paragraph at lines 429--429
+ [][][][]  
  []
 
 
 Overfull \hbox (76.34537pt too wide) has occurred while \output is active
  [][]  \OT1/cmss/m/n/6 ([])  
+ []
+
+
+Overfull \hbox (200.03023pt too wide) has occurred while \output is active
+ [][][][]  
  []
 
 [28
@@ -1310,40 +1595,36 @@ Package rerunfilecheck Warning: File `FinalPresentation.out' has changed.
 (rerunfilecheck)                or use package `bookmark'.
 
 Package rerunfilecheck Info: Checksums for `FinalPresentation.out':
-(rerunfilecheck)             Before: 50FB2D42BB2079469349E7C060C49BBD;1612
-(rerunfilecheck)             After:  46B4297098AB1A358596ABC1213EE168;2527.
+(rerunfilecheck)             Before: F645288CC96EF1C11BD949E748D9D5CC;2124
+(rerunfilecheck)             After:  0DF68AD3D7BCD3D8B029079E033C8F9A;2260.
  ) 
 Here is how much of TeX's memory you used:
- 24028 strings out of 467525
- 462729 string characters out of 5425860
- 863718 words of memory out of 5000000
- 52377 multiletter control sequences out of 15000+600000
+ 24041 strings out of 467525
+ 463036 string characters out of 5425860
+ 863878 words of memory out of 5000000
+ 52393 multiletter control sequences out of 15000+600000
  642120 words of font info for 91 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  128i,16n,123p,469b,701s stack positions out of 10000i,1000n,20000p,200000b,200000s
-
-pdfTeX warning (dest): name{Navigation29} has been referenced but does not exis
-t, replaced by a fixed one
-
-</usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/te
-xmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texmf-dist/fonts/
-type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texmf-dist/fonts/type1/public/am
-sfonts/cm/cmmi7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9
-.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/sha
-re/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb></usr/share/texmf-dist/
-fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/share/texmf-dist/fonts/type1/pub
-lic/amsfonts/cm/cmss9.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm
-/cmssbx10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi10.pfb
-></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi8.pfb></usr/share/t
-exmf-dist/fonts/type1/public/amsfonts/cm/cmssi9.pfb></usr/share/texmf-dist/font
-s/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/public
-/amsfonts/cm/cmsy6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cm
-sy7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/s
-hare/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb>
-Output written on FinalPresentation.pdf (28 pages, 288913 bytes).
+</usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texmf-dist/font
+s/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmmi7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmm
+i9.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/s
+hare/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb></usr/share/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/share/texmf-dist/fonts/type1/p
+ublic/amsfonts/cm/cmss9.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmssbx10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi10.p
+fb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi8.pfb></usr/share
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi9.pfb></usr/share/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmsy6.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/
+cmsy7.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr
+/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb>
+Output written on FinalPresentation.pdf (28 pages, 294986 bytes).
 PDF statistics:
- 1194 PDF objects out of 1200 (max. 8388607)
- 956 compressed objects within 10 object streams
- 72 named destinations out of 1000 (max. 500000)
- 865 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1215 PDF objects out of 1440 (max. 8388607)
+ 971 compressed objects within 10 object streams
+ 69 named destinations out of 1000 (max. 500000)
+ 925 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -27,7 +27,7 @@
 \headcommand {\beamer@framepages {9}{9}}
 \headcommand {\beamer@sectionpages {9}{9}}
 \headcommand {\beamer@subsectionpages {9}{9}}
-\headcommand {\sectionentry {4}{VND}{10}{VND}{0}}
+\headcommand {\sectionentry {4}{Variable Neighborhood Descent}{10}{Variable Neighborhood Descent}{0}}
 \headcommand {\slideentry {4}{0}{1}{10/10}{}{0}}
 \headcommand {\beamer@framepages {10}{10}}
 \headcommand {\slideentry {4}{0}{2}{11/11}{}{0}}
@@ -75,17 +75,13 @@
 \headcommand {\beamer@framepages {24}{24}}
 \headcommand {\beamer@sectionpages {22}{24}}
 \headcommand {\beamer@subsectionpages {22}{24}}
-\headcommand {\sectionentry {10}{Variable Neighborhood Decomposition Search (VNDS)}{25}{Variable Neighborhood Decomposition Search (VNDS)}{0}}
-\headcommand {\beamer@subsectionpages {25}{24}}
-\headcommand {\beamer@subsectionentry {0}{10}{1}{25}{Introduction and Idea}}
-\headcommand {\slideentry {10}{1}{1}{25/25}{Introduction and Idea}{0}}
+\headcommand {\sectionentry {10}{Variable Neighborhood Decomposition Search}{25}{Variable Neighborhood Decomposition Search}{0}}
+\headcommand {\slideentry {10}{0}{1}{25/25}{}{0}}
 \headcommand {\beamer@framepages {25}{25}}
-\headcommand {\beamer@subsectionpages {25}{25}}
-\headcommand {\beamer@subsectionentry {0}{10}{2}{26}{Comparison and Algorithm}}
-\headcommand {\slideentry {10}{2}{1}{26/26}{Comparison and Algorithm}{0}}
+\headcommand {\slideentry {10}{0}{2}{26/26}{}{0}}
 \headcommand {\beamer@framepages {26}{26}}
 \headcommand {\beamer@sectionpages {25}{26}}
-\headcommand {\beamer@subsectionpages {26}{26}}
+\headcommand {\beamer@subsectionpages {25}{26}}
 \headcommand {\sectionentry {11}{Performance Analysis}{27}{Performance Analysis}{0}}
 \headcommand {\slideentry {11}{0}{1}{27/27}{}{0}}
 \headcommand {\beamer@framepages {27}{27}}

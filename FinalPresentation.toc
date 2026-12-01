@@ -2,14 +2,12 @@
 \beamer@sectionintoc {1}{Problem definition}{4}{0}{1}
 \beamer@sectionintoc {2}{Steepest Descent Heuristic}{8}{0}{2}
 \beamer@sectionintoc {3}{First Descent Heuristic}{9}{0}{3}
-\beamer@sectionintoc {4}{VND}{10}{0}{4}
+\beamer@sectionintoc {4}{Variable Neighborhood Descent}{10}{0}{4}
 \beamer@sectionintoc {5}{Reduced Variable Neighborhood Search}{15}{0}{5}
 \beamer@sectionintoc {6}{Basic and General VNS}{18}{0}{6}
 \beamer@sectionintoc {7}{Basic Variable Neighborhood Search}{19}{0}{7}
 \beamer@sectionintoc {8}{General Variable Neighborhood Descent}{20}{0}{8}
 \beamer@sectionintoc {9}{Skewed Variable Neighborhood Search}{22}{0}{9}
-\beamer@sectionintoc {10}{Variable Neighborhood Decomposition Search (VNDS)}{25}{0}{10}
-\beamer@subsectionintoc {10}{1}{Introduction and Idea}{25}{0}{10}
-\beamer@subsectionintoc {10}{2}{Comparison and Algorithm}{26}{0}{10}
+\beamer@sectionintoc {10}{Variable Neighborhood Decomposition Search}{25}{0}{10}
 \beamer@sectionintoc {11}{Performance Analysis}{27}{0}{11}
 \beamer@sectionintoc {12}{Conclusions}{28}{0}{12}
