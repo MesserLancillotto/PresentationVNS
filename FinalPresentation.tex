@@ -380,20 +380,19 @@ $\Rightarrow$ If $x''$ is far enough from $x$, we accept it to explore that new 
 
 
 \begin{frame}{VNDS vs Basic VNS: How it works}
-\textbf{Key difference (Step 2b):} Basic VNS runs local search in the \textbf{whole space} $S$, while VNDS solves a subproblem only inside a \textbf{subspace} $V_k \subseteq \mathcal{N}_k(x)$.
+\textbf{Core idea:} Instead of searching the \textbf{whole space} $S$ like Basic VNS, VNDS \textbf{freezes} most of the solution and optimizes only a small subset of $k$ variables.
 
 \vspace{0.25cm}
-\textbf{Main loop} (starting from an initial solution $x$, for $k = 1, \dots, k_{\max}$):
+\textbf{Main loop} (from an initial solution $x$, for $k = 1, \dots, k_{\max}$):
 \begin{enumerate}
-\item \textbf{Shaking:} Pick $x' \in \mathcal{N}_k(x)$. Let $y = x' \setminus x$ be the $k$ new attributes in $x'$.
-\item \textbf{Subspace local search:} Optimize only over $y$ to get $y'$, and rebuild the full solution:
+\item \textbf{Shaking:} Pick $x' \in \mathcal{N}_k(x)$ at random. Identify the $k$ changed attributes $y = x' \setminus x$, while keeping the rest ($x' \setminus y$) \textbf{fixed}.
+\item \textbf{Subspace local search:} Optimize only the free variables $y$ to obtain $y'$, and merge them back with the frozen part:
 \begin{gather*}
-    x'' = (x' \setminus y) \cup y'
+    x'' = \underbrace{(x' \setminus y)}_{\text{frozen part}} \cup \underbrace{y'}_{\text{optimized subset}}
 \end{gather*}
-\item \textbf{Move or not:} If $f(x'') < f(x)$, set $x \leftarrow x''$ and $k \leftarrow 1$; otherwise, set $k \leftarrow k + 1$.
+\item \textbf{Move or not:} If $f(x'') < f(x)$, update $x \leftarrow x''$ and reset $k \leftarrow 1$; otherwise, increase the subset size ($k \leftarrow k + 1$).
 \end{enumerate}
 \end{frame}
-
 
 %esto es punto 8
 
