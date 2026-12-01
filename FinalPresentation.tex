@@ -1,0 +1,65 @@
+\documentclass{beamer}
+\usepackage{amsmath, amsfonts, amssymb, array, graphicx, mathtools, tabularx}
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+
+\usetheme{Madrid}
+
+\title{VNS}
+\author{Hugo Diaz Delgado \and Alessandro Lemme}
+\institute{Università degli studi di Brescia}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Definitions}
+\begin{block}{Metaheuristic}
+General frameworks used to build heuristics that can escape local optima and explore different valleys.
+\end{block}
+\begin{block}{Neighborhood}
+$N(x) \subseteq X$ is the set of feasible solutions that can be gotten from $x \in X$ applying some sort of move.
+\end{block}
+\begin{block}{Local optimum}
+A solution $x_L \in X$ is a local optimum if, in respect of a minimization problem
+\begin{gather*}
+f(x_{L}) \leq f(x) \ \forall x \in N(x_{L})
+\end{gather*}
+\end{block}
+\end{frame}
+
+\section{Problem definition}
+\begin{frame}{Problem solving}
+\quad Three questions:
+\begin{itemize}
+    \item WHAT are we analyzing?
+    \item WHERE is the problem?
+    \item HOW are we going to solve it?
+\end{itemize}
+\end{frame}
+
+\begin{frame}{What}
+\quad Solving optimization problems consists in finding the optimal value $x^*$ of a function $f(x)$ where $x \in X$ is a point in a space of feasible solutions, where ``optimum'' means either finding the maximum or the minimum possible value depending on the nature of the problem.
+\end{frame}
+
+\begin{frame}{Where}
+\quad Solving such problems in many instances is NP-hard (Garey and Johnson, 1978; Papadimitriou, 1994), or, when a polynomial algorithm exists, the degree of the polynomial may be so large that realistic instances cannot be solved in a reasonable time.
+\end{frame}
+
+\begin{frame}{How}
+\quad The solution lies in not spending excessive time and energy finding a global optimum, but rather finding a local optimum using significantly fewer resources.\\
+\quad Such algorithms are called ``heuristic'' --- from the Greek word ``$\varepsilon\upsilon\rho\iota\sigma\kappa\omega$'' --- ``to find'' or ``to discover''.
+\end{frame}
+
+\begin{frame}
+\begin{block}{Fun fact}
+Animals face the very same trade-off when foraging: they must balance \emph{exploiting} a known food patch against \emph{exploring} for new ones.\\
+Like a heuristic, an animal stops when the marginal gain no longer justifies the cost of searching elsewhere: in both cases the goal is not optimality, but efficient decision-making under uncertainty.
+\end{block}
+\end{frame}
+
+
+\end{document}
