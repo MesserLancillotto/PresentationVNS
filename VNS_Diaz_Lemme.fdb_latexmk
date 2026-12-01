@@ -1,7 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1796044489.55549 "/home/hugo-diaz-delgado/Escritorio/Unibs/PresentationVNS/VNS_Diaz_Lemme.tex" "VNS_Diaz_Lemme.pdf" "VNS_Diaz_Lemme" 1796044491.04298 0
+["pdflatex"] 1796054218.01243 "/home/hugo-diaz-delgado/Escritorio/Unibs/PresentationVNS/VNS_Diaz_Lemme.tex" "VNS_Diaz_Lemme.pdf" "VNS_Diaz_Lemme" 1796054219.26321 0
   "/etc/texmf/web2c/texmf.cnf" 1794584036.13285 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/hugo-diaz-delgado/Escritorio/Unibs/PresentationVNS/VNS_Diaz_Lemme.tex" 1796044489.391 20248 6df77b6eb9e805493cbed094f7dac45a ""
+  "/home/hugo-diaz-delgado/Escritorio/Unibs/PresentationVNS/VNS_Diaz_Lemme.tex" 1796054217.84712 20242 85839a392cf25ba688a41bc49fe29132 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
@@ -210,11 +210,11 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1794584041.20051 128028 f533b797fba58d231669ea19e894e23e ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1794584060 6800792 4c15cff2e5f8cadc37610a0748308d83 ""
-  "VNS_Diaz_Lemme.aux" 1796044490.96512 10449 0f2dea28fe33b4b524685c939ffe5ba9 "pdflatex"
-  "VNS_Diaz_Lemme.nav" 1796044490.96687 6447 1b587ca321516aad6e601ddc0e8e7a2f "pdflatex"
-  "VNS_Diaz_Lemme.out" 1796044490.966 3857 1ba3fc1c4e503820a6d8870b51248ccf "pdflatex"
-  "VNS_Diaz_Lemme.tex" 1796044489.391 20248 6df77b6eb9e805493cbed094f7dac45a ""
-  "VNS_Diaz_Lemme.toc" 1796044490.96687 1395 db0da5bc2ef6307bc613eb7590bb4b75 "pdflatex"
+  "VNS_Diaz_Lemme.aux" 1796054219.20041 10449 0f2dea28fe33b4b524685c939ffe5ba9 "pdflatex"
+  "VNS_Diaz_Lemme.nav" 1796054219.20263 6447 1b587ca321516aad6e601ddc0e8e7a2f "pdflatex"
+  "VNS_Diaz_Lemme.out" 1796054219.2017 3857 1ba3fc1c4e503820a6d8870b51248ccf "pdflatex"
+  "VNS_Diaz_Lemme.tex" 1796054217.84712 20242 85839a392cf25ba688a41bc49fe29132 ""
+  "VNS_Diaz_Lemme.toc" 1796054219.20263 1395 db0da5bc2ef6307bc613eb7590bb4b75 "pdflatex"
   (generated)
   "VNS_Diaz_Lemme.aux"
   "VNS_Diaz_Lemme.log"
